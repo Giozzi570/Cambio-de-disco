@@ -1,0 +1,38 @@
+mostrar "Seleccione el sistema al que desea reiniciar:"
+mostrar "1. Linux (actual)"
+mostrar "2. Windows (otro disco)"
+
+opcion = leer entrada del usuario
+
+si opcion == 1:
+    mostrar "Ya está en Linux, no se necesita cambiar."
+    salir
+
+si opcion == 2:
+    ejecutar "efibootmgr -n [ID_ENTRADA_WINDOWS]"   # preparar arranque a Windows
+    ejecutar "reboot"                               # reiniciar
+
+
+
+-------------------------------------------------------------- LINUX A WINDOWS
+
+
+
+
+mostrar "Seleccione el sistema al que desea reiniciar:"
+mostrar "1. Windows (actual)"
+mostrar "2. Linux (otro disco)"
+
+opcion = leer entrada del usuario
+
+si opcion == 1:
+    mostrar "Ya está en Windows, no se necesita cambiar."
+    salir
+
+si opcion == 2:
+    ejecutar "bcdedit /set {bootmgr} path \EFI\ubuntu\grubx64.efi"  # cambiar a Linux
+    ejecutar "shutdown /r /t 0"                                    # reiniciar
+
+
+
+--------------------------------------------------------------------- WINDOWS A LINUX
